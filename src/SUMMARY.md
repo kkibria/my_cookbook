@@ -5,7 +5,7 @@
 - [How to create a new project in gitlab or github](./topics/project.md)
 - [Using vscode](./topics/vscode.md)
 - [Windows MSI installer](./topics/winmsi.md)
-- [Jupyter Notebook](.\topics\jupyter.md)
+- [Jupyter Notebook](./topics/jupyter.md)
 
 # Frontend Development
 - [Frontend code development](./topics/fronend.md)
@@ -35,6 +35,9 @@
     - [Jekyll stuff](./topics/jekyll.md)
 - [More Content Types](./topics/gen-content.md)
 - [Community portal](./topics/community.md)
+- [Custom Domain Setup: Cloudflare + GitHub Pages](topics/github-cloudflare-setup.md)
+- [Custom Domain Email Setup](topics/domain_email_setup.md)
+- [Setting up for `Cloudflare` deployment](topics/cloudflare.md)
 
 # Programming Languages
 - [Go language](./topics/go.md)
