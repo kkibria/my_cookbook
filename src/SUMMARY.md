@@ -37,9 +37,10 @@
 - [Community portal](./topics/community.md)
 
 # Custom Domain
-- [Custom Domain Setup: Cloudflare + GitHub Pages](topics/github-cloudflare-setup.md)
+- [GitHub Pages Custom Domain](topics/github-cloudflare-setup.md)
     - [Custom Domain Email Setup](topics/domain_email_setup.md)
     - [Setting up for `Cloudflare` deployment](topics/cloudflare.md)
+    - [Search Engine Optimization](topics/SEO.md)
 
 # Programming Languages
 - [Go language](./topics/go.md)
