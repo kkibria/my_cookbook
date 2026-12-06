@@ -35,9 +35,11 @@
     - [Jekyll stuff](./topics/jekyll.md)
 - [More Content Types](./topics/gen-content.md)
 - [Community portal](./topics/community.md)
+
+# Custom Domain
 - [Custom Domain Setup: Cloudflare + GitHub Pages](topics/github-cloudflare-setup.md)
-- [Custom Domain Email Setup](topics/domain_email_setup.md)
-- [Setting up for `Cloudflare` deployment](topics/cloudflare.md)
+    - [Custom Domain Email Setup](topics/domain_email_setup.md)
+    - [Setting up for `Cloudflare` deployment](topics/cloudflare.md)
 
 # Programming Languages
 - [Go language](./topics/go.md)
