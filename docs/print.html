@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-d87db142.js";
+            window.path_to_searchindex_js = "searchindex-1fa624d0.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-da258b68.js"></script>
+        <script src="toc-8a3f194f.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -2907,16 +2907,16 @@ in the portal. How would we structure our data for such a site?</p>
 <h2 id="scope"><a class="header" href="#scope">Scope</a></h2>
 <p>This guide covers multiple business email identities sharing one existing Google Workspace mailbox. It does not create independent inboxes, separate credentials, or staff accounts. It assumes Cloudflare manages authoritative DNS. The automatic MX configuration and core incoming and automatic reply workflow were successfully tested with Brush Alchemy. Google also created SPF and DKIM records, as reported by the user; active signing and authentication results have not been independently verified. DMARC remains a manual follow-up.</p>
 <div style="break-before: page; page-break-before: always;"></div>
-<h1 id="setting-up-for-cloudflare-deployment"><a class="header" href="#setting-up-for-cloudflare-deployment">Setting up for <code>Cloudflare</code> deployment</a></h1>
+<h1 id="setting-up-for-cloudflare-deployment"><a class="header" href="#setting-up-for-cloudflare-deployment">Setting up for Cloudflare deployment</a></h1>
 <h2 id="cloudflare-hosting"><a class="header" href="#cloudflare-hosting">Cloudflare Hosting</a></h2>
-<p>You can host your site in Cloudflare if necessary as github pages doesn’t allow business use.</p>
+<p>You can host your site in Cloudflare if necessary as <code>github pages</code> don’t allow business use.</p>
 <h2 id="install-wrangler"><a class="header" href="#install-wrangler">Install wrangler</a></h2>
 <pre><code>cat &gt; wrangler.jsonc &lt;&lt;'EOF'
 {
-  "name": "brushalchemy",
+  "name": "site_name",
   "compatibility_date": "2026-12-05",
   "assets": {
-    "directory": "./dist"
+    "directory": "./html_folder"
   }
 }
 EOF
@@ -2935,13 +2935,13 @@ find dist -type f -size +25M
 </code></pre>
 <h2 id="publish-to-worker"><a class="header" href="#publish-to-worker">Publish to worker</a></h2>
 <pre><code>npx wrangler deploy
-npx wrangler deployments list --name brushalchemy
+npx wrangler deployments list --name site_name
 </code></pre>
 <p>The deployment will print a url like,
-<code>https://brushalchemy.&lt;user-name&gt;.workers.dev</code></p>
+<code>https://site_name.&lt;user-name&gt;.workers.dev</code></p>
 <h2 id="connect-to-the-custom-domain"><a class="header" href="#connect-to-the-custom-domain">Connect to the custom domain</a></h2>
 <p>Now go to <code>workers &amp; pages</code> in cloudflare and view deployments for the worker site.</p>
-<p>Here click <code>overview</code>. Add a second domain which is the custom domain, <code>brushalchemy.com</code> on top there are switches for preview and initial <code>workers.dev</code>
+<p>Here click <code>overview</code>. Add a second domain which is the custom domain, <code>site_name.com</code> on top there are switches for preview and initial <code>workers.dev</code>
 domain. Turn them off!</p>
 <p>Now the worker is connected to the custom domain.</p>
 <h2 id="deployment-on-updates"><a class="header" href="#deployment-on-updates">Deployment on updates</a></h2>
@@ -2949,6 +2949,84 @@ domain. Turn them off!</p>
 <pre><code>npm run build &amp;&amp; npx wrangler deploy
 </code></pre>
 <p>will build and push.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="search-engine-optimization"><a class="header" href="#search-engine-optimization">Search Engine Optimization</a></h1>
+<p>SEO (Search Engine Optimization) is the practice of improving a website so it appears higher and more often in unpaid (organic) search engine results and AI-generated answers. Its main goal is to attract relevant visitors who are actively searching for the information, products, or services a site offers.</p>
+<p>There are two separate objectives:</p>
+<ul>
+<li><strong>Indexing:</strong> Make Google aware that your_site_domain.com exists.</li>
+<li><strong>Ranking:</strong> Make the website appear when people search for Brush Alchemy and relevant creative topics.</li>
+</ul>
+<p>Getting indexed is relatively straightforward. Ranking for competitive search terms takes time, relevant content and reputation.</p>
+<h2 id="register-with-google-search-console"><a class="header" href="#register-with-google-search-console">Register with Google Search Console</a></h2>
+<p>Go to <a href="https://search.google.com/search-console/">Google Search Console</a>.</p>
+<ol>
+<li>Click <strong>Add property</strong>.</li>
+<li>Select <strong>Domain</strong> rather than URL prefix.</li>
+<li>Enter <code>your_site_domain.com</code>.</li>
+<li>Google will provide a DNS TXT verification record.</li>
+<li>Open your Cloudflare dashboard.</li>
+<li>Select your domain and navigate to <strong>DNS → Records → Add record</strong>.</li>
+<li>Select TXT, enter <code>@</code> as the name, and paste Google’s verification value.</li>
+<li>Save the record and return to Google to verify.</li>
+</ol>
+<p>This registers both the www and non-www versions of your website.</p>
+<p>Once verified, use <strong>URL Inspection</strong> to enter <code>https://your_site_domain.com/</code> and click <strong>Request indexing</strong>.</p>
+<h2 id="add-seo-metadata"><a class="header" href="#add-seo-metadata">Add SEO metadata</a></h2>
+<p>Codex should add the appropriate metadata to <code>index.html</code>, so it’s available immediately without requiring JavaScript execution.</p>
+<p>I’d suggest the following public-facing identity:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Property</th><th>Value</th></tr>
+</thead>
+<tbody>
+<tr><td>Title</td><td>Brush Alchemy — Paint with Mathematics</td></tr>
+<tr><td>Description</td><td>Discover a new world of artistic expression where mathematics meets imagination. Brush Alchemy is an upcoming creative experience.</td></tr>
+<tr><td>Canonical URL</td><td><a href="https://your_site_domain.com/">https://your_site_domain.com/</a></td></tr>
+<tr><td>Language</td><td>English</td></tr>
+<tr><td>Brand</td><td>Brush Alchemy</td></tr>
+</tbody>
+</table>
+</div>
+<p>This establishes our identity without disclosing the underlying technology.</p>
+<h2 id="add-search-engine-discovery-files"><a class="header" href="#add-search-engine-discovery-files">Add search engine discovery files</a></h2>
+<p>Create <code>public/robots.txt</code>:</p>
+<pre><code>User-agent: *
+Allow: /
+
+Sitemap: https://your_site_domain.com/sitemap.xml
+</code></pre>
+<p>Create <code>public/sitemap.xml</code>:</p>
+<pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"&gt;
+  &lt;url&gt;
+    &lt;loc&gt;https://your_site_domain.com/&lt;/loc&gt;
+  &lt;/url&gt;
+&lt;/urlset&gt;
+</code></pre>
+<p>Once deployed, submit <code>sitemap.xml</code> under the <strong>Sitemaps</strong> section of Google Search Console.</p>
+<h2 id="social-media-appearance"><a class="header" href="#social-media-appearance">Social media appearance</a></h2>
+<p>This isn’t strictly SEO, but it’s equally important for marketing. When someone shares our website on Facebook, LinkedIn or other platforms, we want a beautiful preview rather than a plain URL.</p>
+<p>You should create a dedicated social sharing image, using your existing artwork and branding.</p>
+<p>YOUR_SITE_DOMAIN.COM</p>
+<h2 id="request-indexing"><a class="header" href="#request-indexing">Request indexing</a></h2>
+<p>Submit the sitemap and request indexing through Google Search Console.</p>
+<p>You can periodically check whether Google has indexed the website by searching:</p>
+<pre><code>site:your_site_domain.com
+</code></pre>
+<p>Google may take several days or weeks to index a new website. Search Console is the more reliable way to monitor indexing status.</p>
+<h2 id="long-term-seo-strategy"><a class="header" href="#long-term-seo-strategy">Long-term SEO strategy</a></h2>
+<p>Eventually, you could target relevant phrases.</p>
+<p>Example: For a digital art site target,</p>
+<ul>
+<li>Mathematical art</li>
+<li>Procedural art</li>
+<li>Creative mathematics</li>
+<li>Digital sculpture</li>
+<li>Generative art</li>
+<li>3D artistic expression</li>
+</ul>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="go-language"><a class="header" href="#go-language">Go language</a></h1>
 <h2 id="vscode-powershell-setup"><a class="header" href="#vscode-powershell-setup">vscode powershell setup</a></h2>
