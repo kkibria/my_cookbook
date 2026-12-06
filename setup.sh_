@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+
+# Run from the project directory, even when invoked from elsewhere.
+cd "$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+
+url=$(git remote get-url origin)
+mkdir gh-pages
+cd gh-pages
+git init
+git remote add origin "$url"
+git checkout -b gh-pages
+git pull origin gh-pages
