@@ -1,5 +1,5 @@
 ---
-title: "Search Engine Optimization"
+title: Search Engine Optimization
 ---
 
 

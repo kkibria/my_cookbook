@@ -1,5 +1,5 @@
 ---
-title: Setting up for `Cloudflare` deployment
+title: Setting up for Cloudflare deployment
 ---
 
 
@@ -7,17 +7,17 @@ title: Setting up for `Cloudflare` deployment
 
 ## Cloudflare Hosting
 
-You can host your site in Cloudflare if necessary as github pages doesn't allow business use. 
+You can host your site in Cloudflare if necessary as `github pages` don't allow business use. 
 
 ## Install wrangler
 
 ```
 cat > wrangler.jsonc <<'EOF'
 {
-  "name": "brushalchemy",
+  "name": "site_name",
   "compatibility_date": "2026-12-05",
   "assets": {
-    "directory": "./dist"
+    "directory": "./html_folder"
   }
 }
 EOF
@@ -46,17 +46,17 @@ find dist -type f -size +25M
 
 ```
 npx wrangler deploy
-npx wrangler deployments list --name brushalchemy
+npx wrangler deployments list --name site_name
 ```
 
 The deployment will print a url like,
-`https://brushalchemy.<user-name>.workers.dev`
+`https://site_name.<user-name>.workers.dev`
 
 ## Connect to the custom domain
 
 Now go to `workers & pages` in cloudflare and view deployments for the worker site.
 
-Here click `overview`. Add a second domain which is the custom domain, `brushalchemy.com` on top there are switches for preview and initial `workers.dev`
+Here click `overview`. Add a second domain which is the custom domain, `site_name.com` on top there are switches for preview and initial `workers.dev`
 domain. Turn them off!
 
 Now the worker is connected to the custom domain.
