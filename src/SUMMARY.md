@@ -37,6 +37,8 @@
 - [Community portal](./topics/community.md)
 
 # Custom Domain
+
+- [Custom Domain](./topics/domain.md)
 - [GitHub Pages Custom Domain](./topics/github-cloudflare-setup.md)
     - [Custom Domain Email Setup](./topics/domain_email_setup.md)
     - [Setting up for Cloudflare deployment](./topics/cloudflare.md)
